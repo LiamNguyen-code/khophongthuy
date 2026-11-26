@@ -1,0 +1,17 @@
+# Bản build để deploy – tạo lại bằng: node build.js
+dist/
+
+# Ảnh chụp do test tạo ra
+tests/screenshots/
+
+# Python / Node
+__pycache__/
+*.pyc
+node_modules/
+
+# Hệ điều hành / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

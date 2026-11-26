@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+{{SEO}}
+</head>
+<body>
+  <header id="site-header">{{HEADER}}</header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Trang chủ</a><span aria-hidden="true">/</span><span aria-current="page">Xem bói theo ngày sinh</span>
+      </nav>
+
+      <section class="boi" aria-labelledby="boi-title">
+        <h1 class="section-title" id="boi-title">{{YINYANG}}<span>Xem bói theo ngày sinh</span></h1>
+        <p class="boi__lead">Nhập ngày sinh dương lịch để biết năm âm lịch (can chi), con giáp, mệnh ngũ hành nạp âm và đọc lời luận giải theo từng chủ đề.</p>
+
+        <!-- Ô ngày/tháng/năm không có thuộc tính name: ngày sinh không bao giờ nằm trên URL hay bị gửi đi.
+             Danh sách tháng/năm do js/boi/xem-boi.js dựng; danh sách ngày tự co giãn theo tháng/năm. -->
+        <form id="boi-form" class="boi-form" novalidate>
+          <p class="boi-form__hint">Chọn ngày sinh theo <b>dương lịch</b> (ngày ghi trên giấy tờ) – hệ thống sẽ tự đổi sang âm lịch.</p>
+          <div class="boi-form__row">
+            <div class="boi-field">
+              <label for="boi-ngay">Ngày sinh</label>
+              <select id="boi-ngay" autocomplete="bday-day"><option value="">Ngày</option></select>
+            </div>
+            <div class="boi-field">
+              <label for="boi-thang">Tháng sinh</label>
+              <select id="boi-thang" autocomplete="bday-month"><option value="">Tháng</option></select>
+            </div>
+            <div class="boi-field">
+              <label for="boi-nam">Năm sinh</label>
+              <select id="boi-nam" autocomplete="bday-year"><option value="">Năm</option></select>
+            </div>
+          </div>
+          <fieldset class="boi-gt">
+            <legend>Giới tính</legend>
+            <label class="boi-gt__opt"><input type="radio" name="gioi-tinh" id="boi-gt-nam" value="nam"> <span>Nam</span></label>
+            <label class="boi-gt__opt"><input type="radio" name="gioi-tinh" id="boi-gt-nu" value="nu"> <span>Nữ</span></label>
+          </fieldset>
+          <p class="boi-form__error" id="boi-error" role="alert" hidden></p>
+          <button type="submit" class="btn btn--primary boi-form__submit">Xem kết quả</button>
+          <p class="boi-form__privacy">Ngày sinh chỉ được tính ngay trên trình duyệt của bạn, không lưu lại và không gửi đi đâu.</p>
+        </form>
+
+        <div id="boi-ket-qua" class="boi-kq" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer">{{FOOTER}}</div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/boi/lich-am.js"></script>
+  <script src="js/boi/noi-dung-menh.js"></script>
+  <script src="js/boi/noi-dung-con-giap.js"></script>
+  <script src="js/boi/noi-dung-loi-khuyen.js"></script>
+  <script src="js/boi/noi-dung-phong-thuy.js"></script>
+  <script src="js/boi/vat-pham-goi-y.js"></script>
+  <script src="js/boi/luan-giai.js"></script>
+  <script src="js/boi/xem-boi.js"></script>
+  <script>initXemBoi();</script>
+</body>
+</html>

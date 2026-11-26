@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+{{SEO}}
+</head>
+<body>
+  <header id="site-header">{{HEADER}}</header>
+
+  <main>
+    <div class="container">
+      <nav class="breadcrumb" id="breadcrumb" aria-label="Breadcrumb">{{BREADCRUMB}}</nav>
+      <article id="product">{{CONTENT}}</article>
+      <section class="section">
+        <div id="related-title">{{RELATED_TITLE}}</div>
+        <div class="grid grid--related" id="related-grid">{{RELATED}}</div>
+      </section>
+    </div>
+  </main>
+
+  <div id="site-footer">{{FOOTER}}</div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>initProduct("{{ID}}");</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, follow">
+  <title>Kho Phong Thủy</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    /* Link cũ product.html?id=xxx → chuyển sang trang tĩnh xxx.html */
+    (function () {
+      var id = new URLSearchParams(location.search).get("id") || "";
+      location.replace(/^[a-z0-9-]+$/.test(id) ? id + ".html" : "index.html");
+    })();
+  </script>
+</head>
+<body><p><a href="index.html">Về trang chủ Kho Phong Thủy</a></p></body>
+</html>

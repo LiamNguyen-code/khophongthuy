@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /tests/
+Disallow: /templates/
+
+Sitemap: https://ten-mien-cua-ban.vn/sitemap.xml
