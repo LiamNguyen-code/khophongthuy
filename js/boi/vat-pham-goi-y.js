@@ -72,6 +72,96 @@ var VAT_PHAM_GOI_Y = {
       "Gói xông nhà giúp thanh lọc không gian, đón vượng khí; người mệnh {menh} có thể dùng vào đầu tháng hay dịp đầu năm cho gia đạo thêm yên vui.",
       "Theo lệ xưa, xông nhà giúp tẩy uế và mở đường cho tài lộc – một gợi ý hợp với mọi mệnh, trong đó có người mệnh {menh}."
     ]
+  },
+  "vong-tay-a-di-da": {
+    menh: [],
+    moiMenh: true,
+    chuDe: ["binhAn", "giaDao"],
+    loiGoiY: [
+      "Vòng tay in chữ “A Di Đà Phật” là lời nhắc giữ tâm an mỗi ngày; người mệnh {menh} có thể chọn màu mình yêu thích và chia tặng người thân.",
+      "Với người mệnh {menh}, combo vòng A Di Đà Phật là món quà nhỏ gửi lời chúc bình an cho cả gia đình."
+    ]
+  },
+  "chi-ngu-sac-chi-do": {
+    menh: ["Kim", "Mộc", "Thủy", "Hỏa", "Thổ"],
+    moiMenh: true,
+    chuDe: ["binhAn", "tinhDuyen"],
+    loiGoiY: [
+      "Chỉ ngũ sắc đủ năm hành nên hợp người mệnh {menh}; tự tay tết một chiếc vòng là cách gửi lời nguyện bình an cho mình và người thân.",
+      "Người mệnh {menh} có thể dùng chỉ đỏ tết vòng cầu duyên, hoặc chỉ ngũ sắc tết vòng hộ mệnh cho con trẻ."
+    ]
+  },
+  "day-do-may-man": {
+    menh: ["Hỏa", "Thổ"],
+    moiMenh: true,
+    chuDe: ["mayMan", "tinhDuyen"],
+    loiGoiY: [
+      "Sắc đỏ mang sinh khí hành Hỏa, hợp người mệnh {menh} muốn cầu may mắn và thuận duyên trong tình cảm.",
+      "Dây đỏ điểm đồng xu ngũ sắc là món vật nhỏ xinh giúp người mệnh {menh} thêm tự tin, vui vẻ mỗi ngày."
+    ]
+  },
+  "nhang-tram": {
+    menh: ["Mộc"],
+    moiMenh: true,
+    chuDe: ["giaDao", "binhAn"],
+    loiGoiY: [
+      "Nén nhang trầm thắp sáng tối giúp không gian thờ cúng trang nghiêm; người mệnh {menh} có thể dùng để giữ nếp nhà và gia đạo êm ấm.",
+      "Hương trầm thanh nhẹ giúp tâm tĩnh lại, là gợi ý hợp người mệnh {menh} khi muốn ngôi nhà thêm ấm cúng, yên vui."
+    ]
+  },
+  "tien-ma-dao-thanh-cong": {
+    menh: ["Kim", "Thổ"],
+    moiMenh: false,
+    chuDe: ["suNghiep", "taiLoc"],
+    loiGoiY: [
+      "Tờ tiền “Mã Đáo Thành Công” mang lời chúc công việc hanh thông; người mệnh {menh} có thể kẹp trong ví như một lời nhắc về mục tiêu của mình.",
+      "Đàn tuấn mã sắc vàng tượng trưng cho khí thế tiến lên, là gợi ý cầu sự nghiệp thuận lợi cho người mệnh {menh}."
+    ]
+  },
+  "vong-tay-tai-loc-phat": {
+    menh: ["Hỏa", "Thổ"],
+    moiMenh: false,
+    chuDe: ["taiLoc", "binhAn"],
+    loiGoiY: [
+      "Túi phúc vàng trên dây đỏ mang ý nghĩa tài lộc đầy đặn, hợp người mệnh {menh} muốn cầu làm ăn phát đạt mà vẫn bình an.",
+      "Với người mệnh {menh}, vòng Tài Lộc Phát là món phụ kiện nhỏ gửi gắm mong ước sung túc và an yên."
+    ]
+  },
+  "la-bo-de-tai-loc-binh-an": {
+    menh: ["Kim", "Thổ"],
+    moiMenh: false,
+    chuDe: ["taiLoc", "binhAn"],
+    loiGoiY: [
+      "Lá Bồ Đề sắc vàng thư pháp “Tài Lộc Bình An” hợp người mệnh {menh}, có thể treo xe hay túi xách để luôn theo bên mình.",
+      "Người mệnh {menh} có thể treo lá Bồ Đề Tài Lộc Bình An ở góc làm việc như lời chúc lộc đầy, lòng an."
+    ]
+  },
+  "vong-co-phat-ban-menh": {
+    menh: [],
+    moiMenh: true,
+    chuDe: ["binhAn", "suNghiep"],
+    loiGoiY: [
+      "Mỗi con giáp có một vị Phật bản mệnh riêng; người mệnh {menh} có thể chọn đúng vị theo tuổi để đeo bên mình cầu bình an.",
+      "Vòng cổ Phật bản mệnh là vật hộ thân mang nhiều ý nghĩa, hợp người mệnh {menh} mong gặp quý nhân và vững vàng trong công việc."
+    ]
+  },
+  "vong-go-hoa-sen": {
+    menh: ["Mộc", "Hỏa"],
+    moiMenh: false,
+    chuDe: ["sucKhoe", "binhAn"],
+    loiGoiY: [
+      "Hạt gỗ mang năng lượng hành Mộc, đóa sen tượng trưng sự thanh tịnh – một gợi ý nhẹ nhàng cho người mệnh {menh} muốn sống chậm, giữ tâm an.",
+      "Với người mệnh {menh}, vòng gỗ hoa sen là lời nhắc chăm sóc bản thân và giữ lòng an nhiên giữa nhịp sống bận rộn."
+    ]
+  },
+  "vong-than-chu-sau-am-tiet": {
+    menh: ["Kim", "Mộc", "Thủy", "Hỏa", "Thổ"],
+    moiMenh: true,
+    chuDe: ["binhAn", "sucKhoe"],
+    loiGoiY: [
+      "Hạt nhiều màu khắc thần chú “Om Mani Padme Hum” hợp với người mệnh {menh}, thường được đeo để tịnh tâm và cầu bình an.",
+      "Người mệnh {menh} có thể đeo vòng thần chú sáu âm tiết như lời nhắc sống từ bi, nhẹ nhàng mỗi ngày."
+    ]
   }
 };
 

@@ -16,8 +16,14 @@ from playwright.sync_api import sync_playwright, expect
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SHOTS = os.path.join(ROOT, "tests", "screenshots")
-PRODUCT_IDS = ["moc-khoa-ty-huu", "la-bo-de-phat-vang", "vong-tay-108-hat",
-               "dong-xu-hoa-mai", "vong-tay-ngu-sac", "goi-xong-nha-tay-ue"]
+MAIN_IDS = ["moc-khoa-ty-huu", "la-bo-de-phat-vang", "vong-tay-108-hat",
+            "dong-xu-hoa-mai", "vong-tay-ngu-sac"]
+# Menu xổ "Sản phẩm khác"
+SUB_IDS = ["goi-xong-nha-tay-ue", "vong-tay-a-di-da", "chi-ngu-sac-chi-do", "day-do-may-man", "nhang-tram",
+           "tien-ma-dao-thanh-cong", "vong-tay-tai-loc-phat", "la-bo-de-tai-loc-binh-an",
+           "vong-co-phat-ban-menh", "vong-go-hoa-sen", "vong-than-chu-sau-am-tiet"]
+PRODUCT_IDS = MAIN_IDS + SUB_IDS
+N_VAT_PHAM, N_XONG_NHA = 14, 2
 VIEWPORTS = {"mobile": (375, 812), "tablet": (768, 1024), "laptop": (1024, 768), "desktop": (1440, 900)}
 
 results = []
@@ -97,13 +103,35 @@ def main():
                 assert bad not in body, f"vẫn còn chữ '{bad}'"
         check("Không còn nội dung cũ (miễn phí VC, đền 10 lần, đã bán, %, đổi trả, giảm giá...)", no_old_texts)
         check("Không có icon giỏ hàng / user", lambda: expect(page.locator("[class*=cart], [class*=user]")).to_have_count(0))
-        check("Menu có 8 mục (Trang chủ + 6 sản phẩm + Xem bói)", lambda: expect(page.locator(".nav__list a")).to_have_count(8))
-        check("Trang chủ có dải 'Xem bói theo ngày sinh' dẫn tới trang xem bói",
+        check("Menu cấp 1: Trang chủ + 5 sản phẩm + Sản phẩm khác + Xem tử vi",
+              lambda: expect(page.locator(".nav__list > li")).to_have_count(8))
+        check("Menu 'Sản phẩm khác' có 11 mục, mục đầu là Gói xông nhà", lambda: (
+            expect(page.locator(".nav__more-btn")).to_have_text("Sản phẩm khác"),
+            expect(page.locator(".nav__sub a")).to_have_count(11),
+            expect(page.locator(".nav__sub a").first).to_have_text("Gói xông nhà tẩy uế")))
+        check("Menu có 'Xem tử vi', không còn chữ 'bói'", lambda: (
+            expect(page.locator(".nav__list > li > a").last).to_have_text("Xem tử vi"),
+            expect(page.locator("body")).not_to_contain_text("bói")))
+
+        def dropdown_desktop():
+            expect(page.locator(".nav__sub")).to_be_hidden()
+            page.click(".nav__more-btn")
+            expect(page.locator(".nav__sub")).to_be_visible()
+            expect(page.locator(".nav__more-btn")).to_have_attribute("aria-expanded", "true")
+            page.keyboard.press("Escape")
+            expect(page.locator(".nav__more-btn")).to_have_attribute("aria-expanded", "false")
+            page.mouse.move(0, 600)
+            expect(page.locator(".nav__sub")).to_be_hidden()
+        check("Desktop: bấm 'Sản phẩm khác' mở/đóng menu xổ", dropdown_desktop)
+        check("Trang chủ có dải 'Xem tử vi theo ngày sinh' dẫn tới trang xem tử vi",
               lambda: expect(page.locator(".boi-cta a.btn")).to_have_attribute("href", "xem-boi.html"))
         check("Banner đúng câu yêu cầu", lambda: expect(page.locator(".hero h1")).to_have_text(
             "Chọn vật phẩm đem lại bình an, may mắn, tránh xa tai ương, đeo đúng năng lượng của bạn"))
         check("Chỉ có 2 tab: Vật phẩm, Xông nhà", lambda: expect(page.locator("#tabs button")).to_have_text(["Vật phẩm", "Xông nhà"]))
-        check("Tab Vật phẩm (mặc định) có 5 sản phẩm", lambda: expect(page.locator("#product-grid .card")).to_have_count(5))
+        check(f"Tab Vật phẩm (mặc định) có {N_VAT_PHAM} sản phẩm, sản phẩm cũ đứng trước",
+              lambda: (expect(page.locator("#product-grid .card")).to_have_count(N_VAT_PHAM),
+                       [expect(page.locator("#product-grid .card").nth(i)).to_have_attribute("href", f"{pid}.html")
+                        for i, pid in enumerate(MAIN_IDS)]))
 
         def all_cards_ok():
             cards = page.locator("#product-grid .card")
@@ -115,10 +143,10 @@ def main():
 
         def tab_xong_nha():
             page.click("#tabs button:has-text('Xông nhà')")
-            expect(page.locator("#product-grid .card")).to_have_count(1)
-            expect(page.locator("#product-grid .card__name")).to_have_text("Gói Xông Nhà Tẩy Uế Mang Tài Lộc")
+            expect(page.locator("#product-grid .card")).to_have_count(N_XONG_NHA)
+            expect(page.locator("#product-grid .card__name").first).to_have_text("Gói Xông Nhà Tẩy Uế Mang Tài Lộc")
             page.click("#tabs button:has-text('Vật phẩm')")
-            expect(page.locator("#product-grid .card")).to_have_count(5)
+            expect(page.locator("#product-grid .card")).to_have_count(N_VAT_PHAM)
         check("Chuyển tab Xông nhà ↔ Vật phẩm", tab_xong_nha)
 
         def search_no_accent():
@@ -138,7 +166,7 @@ def main():
             page.goto(base + "/index.html?q=abcxyz")
             expect(page.locator(".empty")).to_be_visible()
             page.click(".empty a")
-            expect(page.locator("#product-grid .card")).to_have_count(5)
+            expect(page.locator("#product-grid .card")).to_have_count(N_VAT_PHAM)
         check("Tìm không có kết quả → thông báo + link quay lại", search_empty)
 
         def xss_safe():
@@ -163,7 +191,7 @@ def main():
         print("\n[Trang chi tiết]")
         nav_links = page.locator(".nav__list a")
         hrefs = [nav_links.nth(i).get_attribute("href") for i in range(nav_links.count())]
-        check("Menu trỏ đúng 6 trang sản phẩm + Xem bói", lambda: (_ for _ in ()).throw(AssertionError(hrefs))
+        check("Menu trỏ đúng 16 trang sản phẩm + Xem tử vi", lambda: (_ for _ in ()).throw(AssertionError(hrefs))
               if hrefs[1:] != [f"{i}.html" for i in PRODUCT_IDS] + ["xem-boi.html"] else None)
 
         for pid in PRODUCT_IDS:
@@ -190,7 +218,7 @@ def main():
                     src = thumbs.nth(i).get_attribute("data-src")
                     expect(page.locator("#main-img")).to_have_attribute("src", src)
                 # related
-                expect(page.locator("#related-grid .card")).to_have_count(4)
+                expect(page.locator("#related-grid .card")).to_have_count(len(PRODUCT_IDS) - 1)
                 assert page.locator(f"#related-grid a[href$='{pid}']").count() == 0, "sản phẩm khác chứa chính nó"
                 load_all_images(page)
                 bad = broken_images(page)
@@ -242,7 +270,7 @@ def main():
                       "/sitemap.xml", "/robots.txt", "/site.webmanifest"]:
                 assert urllib.request.urlopen(base + f).status == 200, f
             sm = raw("/sitemap.xml")
-            assert sm.count("<url>") == 8, "sitemap phải có 8 URL"
+            assert sm.count("<url>") == len(PRODUCT_IDS) + 2, "sitemap phải có đủ URL"
             for f in ["/fonts/roboto-normal-vietnamese-6.woff2", "/css/fonts.css", "/_headers"]:
                 assert urllib.request.urlopen(base + f).status == 200, f
             assert "Sitemap:" in raw("/robots.txt")
@@ -261,7 +289,7 @@ def main():
             assert not broken_images(page), broken_images(page)
         check("Trang chủ không có ảnh lỗi", home_images)
 
-        print("\n[Xem bói]")
+        print("\n[Xem tử vi]")
         BOI = base + "/xem-boi.html"
 
         def boi_submit(d, m, y, gt=None):
@@ -449,6 +477,19 @@ def main():
             page.wait_for_url(re.compile("vong-tay-ngu-sac"))
             expect(page.locator(".pd__info h1")).to_have_text("Vòng Tay Ngũ Sắc")
         check("Mobile: mở menu hamburger và điều hướng", mobile_menu)
+
+        def mobile_submenu():
+            page.set_viewport_size({"width": 375, "height": 812})
+            page.goto(base + "/index.html")
+            page.click(".nav-toggle")
+            expect(page.locator(".nav__sub")).to_be_hidden()
+            page.click(".nav__more-btn")
+            expect(page.locator(".nav__sub")).to_be_visible()
+            page.click(".nav__sub a:has-text('Nhang trầm')")
+            page.wait_for_url(re.compile("nhang-tram"))
+            expect(page.locator(".pd__info h1")).to_have_text("Nhang Trầm Hương Sạch")
+            expect(page.locator(".nav__more-btn")).to_have_class(re.compile("active"))
+        check("Mobile: mở 'Sản phẩm khác' và vào sản phẩm mới", mobile_submenu)
 
         def mobile_bottom_bar():
             page.set_viewport_size({"width": 375, "height": 812})

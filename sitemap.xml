@@ -1,34 +1,90 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://ten-mien-cua-ban.vn/</loc><lastmod>2026-11-26</lastmod><priority>1.0</priority></url>
-  <url><loc>https://ten-mien-cua-ban.vn/xem-boi</loc><lastmod>2026-11-26</lastmod><priority>0.7</priority></url>
+  <url><loc>https://khophongthuy.com/</loc><lastmod>2026-11-30</lastmod><priority>1.0</priority></url>
+  <url><loc>https://khophongthuy.com/xem-boi</loc><lastmod>2026-11-30</lastmod><priority>0.7</priority></url>
   <url>
-    <loc>https://ten-mien-cua-ban.vn/moc-khoa-ty-huu</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority>
-    <image:image><image:loc>https://ten-mien-cua-ban.vn/mockhoatyhuuchieutai1.webp</image:loc></image:image>
+    <loc>https://khophongthuy.com/moc-khoa-ty-huu</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://khophongthuy.com/mockhoatyhuuchieutai1.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://ten-mien-cua-ban.vn/la-bo-de-phat-vang</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority>
-    <image:image><image:loc>https://ten-mien-cua-ban.vn/labode1.webp</image:loc></image:image>
-    <image:image><image:loc>https://ten-mien-cua-ban.vn/labode2.webp</image:loc></image:image>
-    <image:image><image:loc>https://ten-mien-cua-ban.vn/labode3.webp</image:loc></image:image>
+    <loc>https://khophongthuy.com/la-bo-de-phat-vang</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://khophongthuy.com/labode1.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/labode2.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/labode3.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://ten-mien-cua-ban.vn/vong-tay-108-hat</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority>
-    <image:image><image:loc>https://ten-mien-cua-ban.vn/vong108hat.webp</image:loc></image:image>
-    <image:image><image:loc>https://ten-mien-cua-ban.vn/vong108hat2.webp</image:loc></image:image>
+    <loc>https://khophongthuy.com/vong-tay-108-hat</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://khophongthuy.com/vong108hat.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/vong108hat2.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://ten-mien-cua-ban.vn/dong-xu-hoa-mai</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority>
-    <image:image><image:loc>https://ten-mien-cua-ban.vn/dongxuhoamai1.webp</image:loc></image:image>
-    <image:image><image:loc>https://ten-mien-cua-ban.vn/dongxuhoamai2.webp</image:loc></image:image>
+    <loc>https://khophongthuy.com/dong-xu-hoa-mai</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://khophongthuy.com/dongxuhoamai1.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/dongxuhoamai2.webp</image:loc></image:image>
   </url>
   <url>
-    <loc>https://ten-mien-cua-ban.vn/vong-tay-ngu-sac</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority>
-    <image:image><image:loc>https://ten-mien-cua-ban.vn/vongtayngusac.jpg</image:loc></image:image>
+    <loc>https://khophongthuy.com/vong-tay-ngu-sac</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://khophongthuy.com/vongtayngusac.jpg</image:loc></image:image>
   </url>
   <url>
-    <loc>https://ten-mien-cua-ban.vn/goi-xong-nha-tay-ue</loc><lastmod>2026-11-26</lastmod><priority>0.8</priority>
-    <image:image><image:loc>https://ten-mien-cua-ban.vn/xongnhatayue.jpg</image:loc></image:image>
-    <image:image><image:loc>https://ten-mien-cua-ban.vn/xongnhatayue2.jpg</image:loc></image:image>
+    <loc>https://khophongthuy.com/goi-xong-nha-tay-ue</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://khophongthuy.com/xongnhatayue.jpg</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/xongnhatayue2.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://khophongthuy.com/vong-tay-a-di-da</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://khophongthuy.com/vong-tay-a-di-da-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/vong-tay-a-di-da-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/vong-tay-a-di-da-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/vong-tay-a-di-da-4.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/vong-tay-a-di-da-5.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://khophongthuy.com/chi-ngu-sac-chi-do</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://khophongthuy.com/chi-ngu-sac-chi-do-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/chi-ngu-sac-chi-do-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://khophongthuy.com/day-do-may-man</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://khophongthuy.com/day-do-may-man-1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://khophongthuy.com/nhang-tram</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://khophongthuy.com/nhang-tram-1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://khophongthuy.com/tien-ma-dao-thanh-cong</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://khophongthuy.com/tien-ma-dao-thanh-cong-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/tien-ma-dao-thanh-cong-2.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://khophongthuy.com/vong-tay-tai-loc-phat</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://khophongthuy.com/vong-tay-tai-loc-phat-1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://khophongthuy.com/la-bo-de-tai-loc-binh-an</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://khophongthuy.com/la-bo-de-tai-loc-binh-an-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/la-bo-de-tai-loc-binh-an-1.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://khophongthuy.com/vong-co-phat-ban-menh</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://khophongthuy.com/vong-co-phat-ban-menh-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/vong-co-phat-ban-menh-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/vong-co-phat-ban-menh-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/vong-co-phat-ban-menh-4.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://khophongthuy.com/vong-go-hoa-sen</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://khophongthuy.com/vong-go-hoa-sen-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/vong-go-hoa-sen-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/vong-go-hoa-sen-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/vong-go-hoa-sen-4.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://khophongthuy.com/vong-than-chu-sau-am-tiet</loc><lastmod>2026-11-30</lastmod><priority>0.8</priority>
+    <image:image><image:loc>https://khophongthuy.com/vong-than-chu-sau-am-tiet-1.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/vong-than-chu-sau-am-tiet-2.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/vong-than-chu-sau-am-tiet-3.webp</image:loc></image:image>
+    <image:image><image:loc>https://khophongthuy.com/vong-than-chu-sau-am-tiet-4.webp</image:loc></image:image>
   </url>
 </urlset>

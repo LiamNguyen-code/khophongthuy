@@ -1,6 +1,6 @@
 # Kho Phong Thủy
 
-Website bán vật phẩm phong thủy + tính năng **Xem bói theo ngày sinh**. Chỉ có frontend (HTML/CSS/JS thuần), không backend, không database, không gọi mạng khi chạy.
+Website bán vật phẩm phong thủy + tính năng **Xem tử vi theo ngày sinh**. Chỉ có frontend (HTML/CSS/JS thuần), không backend, không database, không gọi mạng khi chạy.
 
 ## Chạy thử ở máy
 
@@ -44,5 +44,5 @@ python tests/e2e_test.py          # end-to-end (Playwright + Microsoft Edge)
 | `js/boi/noi-dung-*.js` | Nội dung luận giải – sửa tay trực tiếp |
 | `js/boi/vat-pham-goi-y.js` | Nhãn mệnh / chủ đề của vật phẩm, điểm chấm gợi ý |
 | `js/boi/luan-giai.js` | Ghép nội dung & chọn vật phẩm gợi ý |
-| `js/boi/xem-boi.js` | Giao diện trang xem bói |
-| `templates/` | Khung trang sản phẩm, trang xem bói |
+| `js/boi/xem-boi.js` | Giao diện trang xem tử vi |
+| `templates/` | Khung trang sản phẩm, trang xem tử vi |

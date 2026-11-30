@@ -189,11 +189,11 @@ for (const p of PRODUCTS) {
   write(ctx.productUrl(p), html);
 }
 
-/* ---------- Trang Xem bói ---------- */
+/* ---------- Trang Xem tử vi ---------- */
 {
   const url = pageUrl("xem-boi.html");
-  const title = `Xem bói theo ngày sinh – Can chi, con giáp, mệnh | ${SHOP.name}`;
-  const desc = "Xem bói online miễn phí theo ngày sinh: đổi sang năm âm lịch, biết can chi, con giáp, mệnh ngũ hành nạp âm và lời luận giải tài lộc, tình duyên, sự nghiệp.";
+  const title = `Xem tử vi theo ngày sinh – Can chi, con giáp, mệnh | ${SHOP.name}`;
+  const desc = "Xem tử vi online miễn phí theo ngày sinh: đổi sang năm âm lịch, biết can chi, con giáp, mệnh ngũ hành nạp âm và lời luận giải tài lộc, tình duyên, sự nghiệp.";
   const html = read("templates/xem-boi.html")
     .replace("{{SEO}}", () => headTags({
       title, desc: clip(desc), url, image: abs("icons/og-image.jpg"),
@@ -203,7 +203,7 @@ for (const p of PRODUCTS) {
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Trang chủ", item: abs("") },
-            { "@type": "ListItem", position: 2, name: "Xem bói theo ngày sinh", item: url }
+            { "@type": "ListItem", position: 2, name: "Xem tử vi theo ngày sinh", item: url }
           ]
         },
         STORE

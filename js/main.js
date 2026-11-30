@@ -34,10 +34,24 @@ const PERKS = [
 ];
 
 /* ================= HTML builders (pure) ================= */
+function navLink(n, activeId) {
+  return `<a href="${n.href}"${n.id === activeId ? ' class="active" aria-current="page"' : ""}>${n.label}</a>`;
+}
+
 function headerHTML(activeId) {
+  const item = (p) => ({ href: productUrl(p), label: p.menu, id: p.id });
+  const sub = PRODUCTS.filter((p) => p.subMenu).map(item);
+  const subActive = sub.some((n) => n.id === activeId);
   const nav = [{ href: pageHref(""), label: "Trang chủ", id: "home" }]
-    .concat(PRODUCTS.map((p) => ({ href: productUrl(p), label: p.menu, id: p.id })))
-    .concat([{ href: pageHref("xem-boi"), label: "Xem bói", id: "xem-boi" }]);
+    .concat(PRODUCTS.filter((p) => !p.subMenu).map(item));
+  const more = `
+        <li class="nav__more">
+          <button type="button" class="nav__more-btn${subActive ? " active" : ""}" aria-expanded="false" aria-controls="nav-sub">Sản phẩm khác<span class="nav__caret" aria-hidden="true"></span></button>
+          <ul class="nav__sub" id="nav-sub">
+            ${sub.map((n) => `<li>${navLink(n, activeId)}</li>`).join("")}
+          </ul>
+        </li>`;
+  const tuVi = { href: pageHref("xem-boi"), label: "Xem tử vi", id: "xem-boi" };
   return `
     <div class="topbar"><div class="topbar__inner">
       <div class="topbar__track">
@@ -59,7 +73,8 @@ function headerHTML(activeId) {
     </div></div>
     <nav class="nav" id="main-nav" aria-label="Menu chính"><div class="container">
       <ul class="nav__list">
-        ${nav.map((n) => `<li><a href="${n.href}"${n.id === activeId ? ' class="active" aria-current="page"' : ""}>${n.label}</a></li>`).join("")}
+        ${nav.map((n) => `<li>${navLink(n, activeId)}</li>`).join("")}${more}
+        <li>${navLink(tuVi, activeId)}</li>
       </ul>
     </div></nav>`;
 }
@@ -83,7 +98,7 @@ function footerHTML() {
       <div>
         <h5>Sản phẩm</h5>
         ${PRODUCTS.map((p) => `<a href="${productUrl(p)}">${p.menu}</a>`).join("")}
-        <a href="${pageHref("xem-boi")}">Xem bói theo ngày sinh</a>
+        <a href="${pageHref("xem-boi")}">Xem tử vi theo ngày sinh</a>
       </div>
       <div>
         <h5>Chính sách &amp; CSKH</h5>
@@ -194,7 +209,8 @@ function detailHTML(p) {
 }
 
 function relatedHTML(p) {
-  return PRODUCTS.filter((x) => x.id !== p.id).slice(0, 4).map(productCard).join("");
+  // Tất cả sản phẩm còn lại, giữ thứ tự trong data.js (sản phẩm cũ trước, sản phẩm mới sau)
+  return PRODUCTS.filter((x) => x.id !== p.id).map(productCard).join("");
 }
 
 /* ================= Browser: render + bind ================= */
@@ -215,6 +231,16 @@ function bindHeader() {
     toggle.setAttribute("aria-label", open ? "Đóng menu" : "Mở menu");
     toggle.innerHTML = open ? ICONS.close : ICONS.menu;
   });
+
+  // Menu xổ "Sản phẩm khác": bấm để mở/đóng (desktop còn mở khi rê chuột – xem CSS)
+  const more = $(".nav__more");
+  if (more) {
+    const btn = more.querySelector(".nav__more-btn");
+    const setOpen = (open) => { more.classList.toggle("open", open); btn.setAttribute("aria-expanded", open); };
+    btn.addEventListener("click", () => setOpen(!more.classList.contains("open")));
+    document.addEventListener("click", (e) => { if (!more.contains(e.target)) setOpen(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && more.classList.contains("open")) { setOpen(false); btn.focus(); } });
+  }
   const q = new URLSearchParams(location.search).get("q");
   if (q) $(".search input").value = q;
 }

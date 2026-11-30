@@ -3,4 +3,4 @@ Allow: /
 Disallow: /tests/
 Disallow: /templates/
 
-Sitemap: https://ten-mien-cua-ban.vn/sitemap.xml
+Sitemap: https://khophongthuy.com/sitemap.xml
