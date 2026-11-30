@@ -292,13 +292,18 @@ for (const f of fs.readdirSync(ROOT)) {
 }
 // Link nội bộ trong bản deploy: "moc-khoa-ty-huu.html" → "/moc-khoa-ty-huu", "index.html" → "/"
 // (khớp URL gọn của Cloudflare Pages, tránh chuyển hướng 308 mỗi lần bấm)
+// Gắn ?v=<mã băm nội dung> vào link CSS/JS: mỗi lần file đổi, trình duyệt tải bản mới ngay
+// thay vì dùng bản cũ trong cache (Cache-Control 1 giờ) → tránh lỗi HTML mới + CSS cũ.
+const crypto = require("crypto");
+const verCache = {};
+const ver = (p) => (verCache[p] ??= crypto.createHash("md5").update(fs.readFileSync(path.join(DIST, p))).digest("hex").slice(0, 8));
 let linkDoi = 0;
 for (const f of fs.readdirSync(DIST).filter((x) => x.endsWith(".html"))) {
   const file = path.join(DIST, f);
   const html = fs.readFileSync(file, "utf8").replace(/(href|action)="([a-z0-9-]+)\.html"/g, (_, attr, slug) => {
     linkDoi++;
     return `${attr}="${slug === "index" ? "/" : "/" + slug}"`;
-  });
+  }).replace(/(href|src)="((?:css|js)\/[\w\/.-]+\.(?:css|js))"/g, (_, attr, p) => `${attr}="${p}?v=${ver(p)}"`);
   fs.writeFileSync(file, html, "utf8");
 }
 console.log(`  ✓ dist/: đổi ${linkDoi} link nội bộ sang URL gọn`);
